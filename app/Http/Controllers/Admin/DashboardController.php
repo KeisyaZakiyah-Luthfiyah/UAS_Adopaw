@@ -10,18 +10,16 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $totalHewan     = Hewan::count();
-        $hewanTersedia  = Hewan::where('status_adopsi', 'Tersedia')->count();
-        $prosesAdopsi   = Hewan::where('status_adopsi', 'Proses Adopsi')->count();
-        $sudahDiadopsi  = Hewan::where('status_adopsi', 'Sudah Diadopsi')->count();
-        $totalPengajuan = Adopsi::count();
+        $totalHewan = Hewan::count();
+        $hewanTersedia = Hewan::where('status_adopsi', 'Tersedia')->count();
+        $totalPengajuan = Adopsi::where('status', 'Menunggu')->count();
+        $sudahDiadopsi = Adopsi::where('status', 'Disetujui')->count();
 
         return view('admin.dashboard', compact(
             'totalHewan',
             'hewanTersedia',
-            'prosesAdopsi',
-            'sudahDiadopsi',
-            'totalPengajuan'
+            'totalPengajuan',
+            'sudahDiadopsi'
         ));
     }
 }

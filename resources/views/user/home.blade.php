@@ -3,21 +3,50 @@
 @section('title', 'Home - Adopaw')
 
 @section('content')
-  <div class="p-4 mb-4 bg-white border rounded">
-    <h1>Selamat Datang di Adopaw</h1>
-    <p class="text-muted">Website adopsi hewan peliharaan. Pilih hewan yang tersedia dan langsung isi formulir pengajuan adopsi.</p>
+  <!-- Banner Sambutan -->
+  <div class="rounded-4 overflow-hidden mb-3"
+      style="
+          min-height: 350px;
+          background-image: url('{{ asset('img/banner.png') }}');
+          background-size: cover;
+          background-position: center;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+      ">
 
-    <form action="{{ route('user.katalog-hewan') }}" method="GET" class="d-flex gap-2" style="max-width: 450px;">
-      <input type="text" name="search" class="form-control" placeholder="Cari nama hewan atau ras...">
-      <button type="submit" class="btn btn-primary">Cari</button>
-    </form>
+      <div class="text-white p-4">
+          <h1 class="fw-bold">Selamat Datang di Adopaw!</h1>
+          <p class="mb-0">
+              Website Adopsi Hewan Peliharaan
+          </p>
+      </div>
   </div>
+
+  <!-- Search Bar -->
+  <form action="{{ route('user.katalog-hewan') }}"
+        method="GET"
+        class="d-flex gap-2 mb-4"
+        style="max-width: 500px;">
+
+      <input type="text"
+            name="search"
+            class="form-control"
+            placeholder="Cari nama hewan/ras/jenis...">
+
+      <button type="submit"
+              class="btn text-white"
+              style="background-color: #263A73;">
+          Cari
+      </button>
+  </form>
 
   <h4 class="mb-3">Daftar Hewan Adopaw</h4>
   <div class="row g-3">
     @forelse ($hewan as $item)
       <div class="col-md-4">
-        <div class="card h-100">
+        <div class="card h-100" style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);">
           <img src="{{ $item->foto_url }}" class="card-img-top" alt="{{ $item->nama_hewan }}" height="200" style="object-fit: cover;">
           <div class="card-body">
             <h5 class="card-title">{{ $item->nama_hewan }}</h5>
@@ -27,19 +56,19 @@
             <p class="card-text small mb-2">{{ Str::limit($item->deskripsi, 80) }}</p>
 
             @if ($item->status_adopsi === 'Tersedia')
-              <span class="badge bg-success">Tersedia</span>
+              <span class="badge" style="background-color: #136d56; color: white;">Tersedia</span>
             @elseif ($item->status_adopsi === 'Proses Adopsi')
-              <span class="badge bg-warning text-dark">Proses Adopsi</span>
+              <span class="badge" style="background-color: #ffc107; color: black;">Proses Adopsi</span>
             @else
-              <span class="badge bg-danger">Sudah Diadopsi</span>
+              <span class="badge" style="background-color: #dc3545; color: white;">Sudah Diadopsi</span>
             @endif
           </div>
           <div class="card-footer bg-white d-flex gap-2">
-            <a href="{{ route('user.hewan.detail', $item) }}" class="btn btn-outline-secondary btn-sm flex-fill">Detail</a>
+            <a href="{{ route('user.hewan.detail', $item) }}" class="btn btn-sm flex-fill" style="background-color: #263A73; color: white; border-radius: 8px;">Detail</a>
             @if ($item->status_adopsi === 'Tersedia')
-              <a href="{{ route('user.adopsi.create', $item) }}" class="btn btn-primary btn-sm flex-fill">Ajukan Adopsi</a>
+              <a href="{{ route('user.adopsi.create', $item) }}" class="btn btn-sm flex-fill" style="background-color: #136d56; color: white; border-radius: 8px;">Ajukan Adopsi</a>
             @else
-              <button class="btn btn-secondary btn-sm flex-fill" disabled>{{ $item->status_adopsi }}</button>
+              <button class="btn btn-sm flex-fill" style="background-color: #6c757d; color: white; border-radius: 8px;" disabled>{{ $item->status_adopsi }}</button>
             @endif
           </div>
         </div>

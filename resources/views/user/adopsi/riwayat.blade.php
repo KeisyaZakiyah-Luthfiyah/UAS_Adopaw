@@ -13,6 +13,8 @@
             <tr>
               <th>No</th>
               <th>Hewan</th>
+              <th>Jenis</th>
+              <th>Ras</th>
               <th>Nama Pengaju</th>
               <th>No HP</th>
               <th>Tanggal</th>
@@ -23,7 +25,9 @@
             @forelse ($adopsi as $item)
               <tr>
                 <td>{{ $loop->iteration }}</td>
-                <td>{{ $item->hewan->nama_hewan ?? '-' }} ({{ $item->hewan->kategori->nama_kategori ?? '-' }})</td>
+                <td>{{ $item->hewan->nama_hewan ?? '-' }}</td>
+                <td>{{ $item->hewan->kategori->nama_kategori ?? '-' }}</td>
+                <td>{{ $item->hewan->ras ?? '-' }}</td>
                 <td>{{ $item->nama_pengaju }}</td>
                 <td>{{ $item->no_hp }}</td>
                 <td>{{ $item->created_at->format('d-m-Y H:i') }}</td>
@@ -31,7 +35,7 @@
               </tr>
             @empty
               <tr>
-                <td colspan="6" class="text-center">Belum ada riwayat pengajuan adopsi.</td>
+                <td colspan="8" class="text-center">Belum ada riwayat pengajuan adopsi.</td>
               </tr>
             @endforelse
           </tbody>

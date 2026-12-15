@@ -16,9 +16,7 @@ class AdopsiUserController extends Controller
                 ->with('error', 'Maaf, ' . $hewan->nama_hewan . ' saat ini berstatus ' . $hewan->status_adopsi . '.');
         }
 
-        $user = Auth::user();
-
-        return view('user.adopsi.create', compact('hewan', 'user'));
+            return view('user.adopsi.create', compact('hewan'));
     }
 
     public function store(Request $request, Hewan $hewan)

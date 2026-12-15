@@ -11,50 +11,57 @@ use Illuminate\Support\Str;
 
 class HewanController extends Controller
 {
+    // MENAMPILKAN DAFTAR HEWAN DAN FITUR PENCARIAN
     public function index(Request $request)
     {
-        $search = $request->query('search');
+        $search = $request->query('search'); // Mengambil kata kunci yang diketik admin
+        $query = Hewan::with('kategori')->latest(); // Mengambil data hewan beserta kategori dan mengurutkannya
 
-        $query = Hewan::with('kategori')->latest();
-
-        if ($search) {
-            $query->where(function ($q) use ($search) {
+        if ($search) { // Mencari hewan berdasarkan beberapa informasi
+        $query->where(function ($q) use ($search) {
                 $q->where('nama_hewan', 'like', '%' . $search . '%')
-                  ->orWhere('ras', 'like', '%' . $search . '%');
+                ->orWhere('ras', 'like', '%' . $search . '%')
+                ->orWhere('umur', 'like', '%' . $search . '%')
+                ->orWhere('stok', 'like', '%' . $search . '%')
+                ->orWhere('status_adopsi', 'like', '%' . $search . '%')
+                ->orWhereHas('kategori', function ($kategori) use ($search) {
+                    $kategori->where('nama_kategori', 'like', '%' . $search . '%');
+                });
             });
         }
 
         // Pagination maksimal 5 hewan per halaman
-        $hewan = $query->paginate(5)->withQueryString();
+        $hewan = $query->paginate(6)->withQueryString();
 
-        return view('admin.data-hewan', compact('hewan', 'search'));
+        return view('admin.data-hewan', compact('hewan', 'search')); // Mengirim data hewan dan kata pencarian ke halaman admin
     }
 
+    // MENAMPILKAN FORM TAMBAH HEWAN
     public function create()
     {
-        $kategori = Kategori::orderBy('nama_kategori')->get();
+        $kategori = Kategori::orderBy('nama_kategori')->get(); // Mengambil daftar kategori untuk pilihan saat menambah hewan
         $hewan = new Hewan();
 
         return view('admin.hewan.create', compact('kategori', 'hewan'));
     }
 
+    // MENYIMPAN DATA HEWAN BARU
     public function store(Request $request)
     {
-        $data = $this->validasi($request);
-
-        // Sinkronkan stok dengan status adopsi
-        $data['stok'] = $data['status_adopsi'] === 'Tersedia' ? 1 : 0;
+        $data = $this->validasi($request); // Memeriksa apakah data yang dimasukkan sudah sesuai aturan
+        $data['stok'] = $data['status_adopsi'] === 'Tersedia' ? 1 : 0; // Menyesuaikan stok dengan status adopsi
 
         if ($request->hasFile('foto')) {
             $data['foto'] = $request->file('foto')->store('hewan', 'public');
-        }
+        } // Menyimpan foto jika admin mengunggahnya
 
-        Hewan::create($data);
+        Hewan::create($data); // Memasukkan data hewan baru ke database
 
         return redirect()->route('admin.hewan.index')
             ->with('success', 'Data hewan berhasil ditambahkan.');
     }
 
+    // MEMERIKSA DATA SEBELUM DISIMPAN ATAU DIPERBARUI
     private function validasi(Request $request): array
     {
         return $request->validate([
@@ -82,45 +89,49 @@ class HewanController extends Controller
         ]);
     }
 
+    // MENAMPILKAN DETAIL HEWAN
     public function show(Hewan $hewan)
     {
         return view('admin.hewan.show', compact('hewan'));
     }
 
+    // MENAMPILKAN FORM EDIT HEWAN
     public function edit(Hewan $hewan)
     {
-        $kategori = Kategori::orderBy('nama_kategori')->get();
+        $kategori = Kategori::orderBy('nama_kategori')->get(); // Mengambil kategori untuk pilihan saat mengedit data
 
         return view('admin.hewan.edit', compact('hewan', 'kategori'));
     }
 
+    // MEMPERBARUI DATA HEWAN
     public function update(Request $request, Hewan $hewan)
     {
-        $data = $this->validasi($request);
-        $data['stok'] = $data['status_adopsi'] === 'Tersedia' ? 1 : 0;
+        $data = $this->validasi($request); // Memeriksa data yang akan diperbarui
+        $data['stok'] = $data['status_adopsi'] === 'Tersedia' ? 1 : 0; // Menyesuaikan stok dengan status adopsi
 
-        if ($request->hasFile('foto')) {
+        if ($request->hasFile('foto')) { // Jika ada foto baru yang diunggah
             if ($hewan->foto && ! Str::startsWith($hewan->foto, ['http://', 'https://'])) {
                 Storage::disk('public')->delete($hewan->foto);
             }
-            $data['foto'] = $request->file('foto')->store('hewan', 'public');
+            $data['foto'] = $request->file('foto')->store('hewan', 'public'); // Menyimpan foto baru
         } else {
-            unset($data['foto']);
+            unset($data['foto']); // Jika tidak ada foto baru, foto lama tetap digunakan
         }
 
-        $hewan->update($data);
+        $hewan->update($data); // Menyimpan perubahan data hewan
 
         return redirect()->route('admin.hewan.index')
             ->with('success', 'Data hewan berhasil diperbarui.');
     }
 
+    // MENGHAPUS DATA HEWAN
     public function destroy(Hewan $hewan)
     {
-        if ($hewan->foto && ! Str::startsWith($hewan->foto, ['http://', 'https://'])) {
+        if ($hewan->foto && ! Str::startsWith($hewan->foto, ['http://', 'https://'])) { // Menghapus foto dari penyimpanan lokal jika ada
             Storage::disk('public')->delete($hewan->foto);
         }
 
-        $hewan->delete();
+        $hewan->delete(); // Menghapus data hewan dari database
 
         return redirect()->route('admin.hewan.index')
             ->with('success', 'Data hewan "' . $hewan->nama_hewan . '" berhasil dihapus.');

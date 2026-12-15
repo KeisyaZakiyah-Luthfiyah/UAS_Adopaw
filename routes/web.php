@@ -44,7 +44,8 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->grou
 
     // Daftar Pengajuan Adopsi
     Route::get('/adopsi', [AdminAdopsiController::class, 'index'])->name('adopsi.index');
-    Route::patch('/adopsi/{adopsi}/status', [AdminAdopsiController::class, 'updateStatus'])->name('adopsi.updateStatus');
+    Route::get('/adopsi/{adopsi}/edit', [AdminAdopsiController::class, 'edit'])->name('adopsi.edit');
+    Route::put('/adopsi/{adopsi}', [AdminAdopsiController::class, 'update'])->name('adopsi.update');
 });
 
 require __DIR__.'/auth.php';

@@ -42,6 +42,10 @@ class Hewan extends Model
             return $this->foto;
         }
 
+        if (Str::startsWith($this->foto, 'img/')) {
+            return asset($this->foto);
+        }
+
         return asset('storage/' . $this->foto);
     }
 }

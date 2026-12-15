@@ -17,7 +17,7 @@ class HewanSeeder extends Seeder
 
         Hewan::create([
             'kategori_id'   => $kucing->id,
-            'nama_hewan'    => 'Mochi',
+            'nama_hewan'    => 'Mocoow',
             'ras'           => 'Persia Medium',
             'umur'          => '8 Bulan',
             'jenis_kelamin' => 'Betina',
@@ -25,7 +25,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Kucing jinak, sehat, dan terbiasa menggunakan litter box.',
             'stok'          => 1,
             'status_adopsi' => 'Tersedia',
-            'foto'          => 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/kucing3.jpg',
         ]);
 
         Hewan::create([
@@ -38,7 +38,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Anjing aktif, ramah, dan sudah vaksin lengkap.',
             'stok'          => 1,
             'status_adopsi' => 'Tersedia',
-            'foto'          => 'https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/anjing2.jpg',
         ]);
 
         Hewan::create([
@@ -51,7 +51,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Kelinci jinak, suka sayuran segar, dan mudah dirawat.',
             'stok'          => 1,
             'status_adopsi' => 'Tersedia',
-            'foto'          => 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/kelinci1.jpg',
         ]);
 
         Hewan::create([
@@ -61,10 +61,10 @@ class HewanSeeder extends Seeder
             'umur'          => '1 Tahun',
             'jenis_kelamin' => 'Betina',
             'status_vaksin' => 'Sudah Vaksin',
-            'deskripsi'     => 'Kucing tenang berbulu abu-abu.',
+            'deskripsi'     => 'Kucing tenang berbulu orange.',
             'stok'          => 0,
             'status_adopsi' => 'Sudah Diadopsi',
-            'foto'          => 'https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/kucing2.jpg',
         ]);
 
         Hewan::create([
@@ -77,7 +77,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Anjing pintar dan senang diajak jalan pagi.',
             'stok'          => 1,
             'status_adopsi' => 'Tersedia',
-            'foto'          => 'https://images.unsplash.com/photo-1519098901909-b1553a1190af?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/anjing1.jpg',
         ]);
 
         Hewan::create([
@@ -90,7 +90,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Burung jinak dan senang bersiul di pagi hari.',
             'stok'          => 1,
             'status_adopsi' => 'Tersedia',
-            'foto'          => 'https://images.unsplash.com/photo-1552728089-57bdde30beb3?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/burung1.jpg',
         ]);
 
         Hewan::create([
@@ -103,7 +103,7 @@ class HewanSeeder extends Seeder
             'deskripsi'     => 'Kucing hitam putih yang ceria dan sedang dalam proses verifikasi adopsi.',
             'stok'          => 0,
             'status_adopsi' => 'Proses Adopsi',
-            'foto'          => 'https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=600&q=80',
+            'foto'          => 'img/kucing1.jpg',
         ]);
     }
 }

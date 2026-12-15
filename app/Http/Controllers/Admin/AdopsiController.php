@@ -16,7 +16,13 @@ class AdopsiController extends Controller
 
         if ($search) {
             $query->where('nama_pengaju', 'like', '%' . $search . '%')
-                  ->orWhere('no_hp', 'like', '%' . $search . '%');
+                  ->orWhere('no_hp', 'like', '%' . $search . '%')
+                  ->orWhere('umur', 'like', '%' . $search . '%')
+                  ->orWhere('stok', 'like', '%' . $search . '%')
+                  ->orWhere('status_adopsi', 'like', '%' . $search . '%')
+                  ->orWhereHas('kategori', function ($kategori) use ($search) {
+                    $kategori->where('nama_kategori', 'like', '%' . $search . '%');
+                });
         }
 
         $adopsi = $query->get();
@@ -24,7 +30,14 @@ class AdopsiController extends Controller
         return view('admin.adopsi.index', compact('adopsi', 'search'));
     }
 
-    public function updateStatus(Request $request, Adopsi $adopsi)
+    public function edit(Adopsi $adopsi)
+    {
+        $adopsi->load(['user', 'hewan.kategori']);
+
+        return view('admin.adopsi.edit', compact('adopsi'));
+    }
+
+    public function update(Request $request, Adopsi $adopsi)
     {
         $request->validate([
             'status' => 'required|in:Menunggu,Disetujui,Ditolak,Selesai',
@@ -51,6 +64,7 @@ class AdopsiController extends Controller
         $adopsi->status = $statusBaru;
         $adopsi->save();
 
-        return back()->with('success', 'Status pengajuan berhasil diubah menjadi ' . $statusBaru . '.');
+        return redirect()->route('admin.adopsi.index')
+            ->with('success', 'Status pengajuan berhasil diubah menjadi ' . $statusBaru . '.');
     }
 }

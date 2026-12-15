@@ -34,7 +34,7 @@
         </table>
 
         @if ($hewan->status_adopsi === 'Tersedia')
-          <a href="{{ route('user.adopsi.create', $hewan) }}" class="btn btn-primary">
+          <a href="{{ route('user.adopsi.create', $hewan) }}" class="btn" style="background-color: #136d56; color: white;">
             Ajukan Adopsi Sekarang
           </a>
         @else

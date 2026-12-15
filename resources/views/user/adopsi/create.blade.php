@@ -16,7 +16,8 @@
             <div class="mb-3">
               <label for="nama_pengaju" class="form-label">Nama Lengkap</label>
               <input type="text" id="nama_pengaju" name="nama_pengaju"
-                     value="{{ old('nama_pengaju', $user->name) }}"
+                     value="{{ old('nama_pengaju') }}"
+                     placeholder="Masukkan nama lengkapmu"
                      class="form-control @error('nama_pengaju') is-invalid @enderror">
               @error('nama_pengaju')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
@@ -24,7 +25,8 @@
             <div class="mb-3">
               <label for="no_hp" class="form-label">Nomor HP / WhatsApp</label>
               <input type="text" id="no_hp" name="no_hp"
-                     value="{{ old('no_hp', $user->no_hp) }}"
+                     value="{{ old('no_hp') }}"
+                     placeholder="Masukkan nomor HP"
                      class="form-control @error('no_hp') is-invalid @enderror" placeholder="08xxxxxxxxxx">
               @error('no_hp')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
@@ -32,7 +34,7 @@
             <div class="mb-3">
               <label for="alamat" class="form-label">Alamat Lengkap</label>
               <textarea id="alamat" name="alamat" rows="2"
-                        class="form-control @error('alamat') is-invalid @enderror">{{ old('alamat', $user->alamat) }}</textarea>
+                        class="form-control @error('alamat') is-invalid @enderror" placeholder="Masukkan alamat lengkapmu">{{ old('alamat') }}</textarea>
               @error('alamat')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
@@ -44,7 +46,7 @@
               @error('alasan_adopsi')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
-            <button type="submit" class="btn btn-primary">Kirim Pengajuan Adopsi</button>
+            <button type="submit" class="btn" style="background-color: #136d56; color: white;">Kirim Pengajuan Adopsi</button>
             <a href="{{ route('user.katalog-hewan') }}" class="btn btn-secondary">Batal</a>
           </form>
         </div>

@@ -7,7 +7,7 @@
   <form action="{{ route('admin.hewan.store') }}" method="POST" enctype="multipart/form-data">
     @csrf
     @include('admin.hewan._form')
-    <button type="submit" class="btn btn-primary">Simpan</button>
+    <button type="submit" class="btn" style="background-color: #263A73; color: white;">Simpan</button>
     <a href="{{ route('admin.hewan.index') }}" class="btn btn-secondary">Batal</a>
   </form>
 @endsection
